@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoPro - Avtosalon Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">AvtoPro</div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#cars" class="nav-link">Avtomobillar</a>
+                <a href="#bookings" class="nav-link">Test-drive</a>
+                <a href="#sales" class="nav-link">Sotuvlar</a>
+                <a href="#team" class="nav-link">Xodimlar</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <input type="text" id="searchInput" placeholder="Model yoki mijoz qidirish...">
+                <button id="addCarBtn" class="btn-primary">Avto qo'shish</button>
+            </header>
+
+            <!-- Views -->
+            <section id="view-dashboard" class="view active">
+                <h1>Operatsion dashboard</h1>
+                <p class="hero">Bugungi smena: Diyor Karimov</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Jami avtomobillar</h3>
+                        <p id="totalCarsStat">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Bron qilinganlar</h3>
+                        <p id="bookedCarsStat">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Oylik savdo</h3>
+                        <p>$428K</p>
+                    </div>
+                </div>
+                <div class="pipeline">
+                    <h3>Savdo bosqichlari</h3>
+                    <label>Leadlar (42)</label>
+                    <progress value="82" max="100"></progress>
+                </div>
+            </section>
+
+            <section id="view-cars" class="view">
+                <h1>Avtomobillar inventari</h1>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Barchasi</button>
+                    <button class="filter-btn" data-filter="Sotuvda">Sotuvda</button>
+                    <button class="filter-btn" data-filter="Bron">Bron</button>
+                    <button class="filter-btn" data-filter="Sotilgan">Sotilgan</button>
+                </div>
+                <div id="carsGrid" class="cars-grid"></div>
+            </section>
+
+            <section id="view-bookings" class="view">
+                <h1>Test-drive jadvali</h1>
+                <div id="bookingsList"></div>
+            </section>
+
+            <section id="view-sales" class="view">
+                <h1>Sotuvlar analitikasi</h1>
+                <p>Grafiklar va oxirgi sotuvlar shu yerda ko'rsatiladi.</p>
+            </section>
+
+            <section id="view-team" class="view">
+                <h1>Xodimlar va KPI</h1>
+                <div id="teamList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Form (HTML5 Dialog) -->
+    <dialog id="addCarModal">
+        <form id="addCarForm" method="dialog">
+            <h2>Yangi avtomobil</h2>
+            <label>Model nomi:</label>
+            <input type="text" id="carModel" required>
+            
+            <label>Narxi ($):</label>
+            <input type="number" id="carPrice" required>
+            
+            <label>Yili:</label>
+            <input type="number" id="carYear" required>
+            
+            <label>Holati:</label>
+            <select id="carStatus">
+                <option value="Sotuvda">Sotuvda</option>
+                <option value="Bron">Bron</option>
+                <option value="Sotilgan">Sotilgan</option>
+            </select>
+            
+            <div class="modal-actions">
+                <button type="button" id="closeModalBtn">Bekor qilish</button>
+                <button type="submit" class="btn-primary">Saqlash</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Amaliyot bajarildi!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
